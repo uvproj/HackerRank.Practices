@@ -7,10 +7,12 @@ A personal collection of HackerRank practice solutions written in C#. Each probl
 - [Overview](#overview)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
+- [Configuration](#configuration)
 - [Project Structure](#project-structure)
 - [Architecture](#architecture)
 - [Development](#development)
 - [Testing](#testing)
+- [Troubleshooting](#troubleshooting)
 - [Known Issues](#known-issues)
 
 ## Overview
@@ -81,6 +83,17 @@ public static void Main(String[] args)
 }
 ```
 
+## Configuration
+
+The project has no configuration files or settings. The only runtime settings are environment variables:
+
+| Variable | Purpose | Required |
+|---|---|---|
+| `OUTPUT_PATH` | File that HackerRank-template solutions write their result to | Yes, for solutions that write output |
+| `DOTNET_ROLL_FORWARD` | Set to `Major` to run the `netcoreapp3.1` app on a newer installed runtime | Only if the 3.1 runtime is not installed |
+
+The target framework is set in `HackerRankPractices.csproj`.
+
 ## Project Structure
 
 ```text
@@ -147,6 +160,15 @@ No test project or test framework is configured. Validate changes by building th
 ```bash
 dotnet build HackerRankPractices.sln
 ```
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `NETSDK1138` warning during build | `netcoreapp3.1` is out of support | Safe to ignore, or retarget the project to a supported framework |
+| Run fails because the .NET Core 3.1 runtime is missing | Only a newer runtime is installed | Run with `DOTNET_ROLL_FORWARD=Major`, see [Run](#run) |
+| `ArgumentNullException` when a solution finishes | `OUTPUT_PATH` is not set | Set `OUTPUT_PATH` to a writable file path before running |
+| Unexpected problem runs, or nothing runs | `Program.cs` calls a different `Solution.Run` than intended | Comment out all calls except the one you want, see [Select a problem](#select-a-problem) |
 
 ## Known Issues
 
